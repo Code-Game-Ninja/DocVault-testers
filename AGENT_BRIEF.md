@@ -41,13 +41,25 @@ Web (the site in the phone's browser)
   crashes twice, or after 4 different attempts on the same blocked step.
 - Write everything under `results/<persona>/`. Nothing else.
 
-## What to check (adapt to your app)
-1. First launch and onboarding until the main screen.
-2. The persona's goal (personas.json, `goal`).
-3. Layout on THIS device: cut text, buttons hidden by the keyboard, notch or home bar,
-   large text sizes, dark mode contrast.
-4. Error and empty states: no network answer, empty lists, wrong input.
-5. Accessibility: when `screen.py` ends with an `accessibility check` line (controls with no
+## The app: DocVault (Android, com.docvault.toolkit)
+- Offline-first document manager. No account, no login, no onboarding wizard: the first launch lands on the Home dashboard.
+- Bottom navigation: Home, Files, Convert, Tools, Settings. It is a floating black pill bar; Home is the raised white circle in the middle.
+- Sample documents are already in the phone's Downloads folder: `Meeting_Summary.pdf`, `Budget_2026.csv`, `Project_Notes.md`. Import them from Files -> Import Files (or the Home "Import Files" chip), then open them from the list.
+- PDF Toolkit (Tools -> PDF Toolkit, or open a PDF from Files): page indicator, search, bookmarks, highlight/annotate, page strip, full screen.
+- Convert: pick a file, pick a target format, convert on device (TXT/CSV/MD -> PDF, PDF -> JPG/PNG, images -> PDF). Backend conversion is opt-in and needs a server: do not use it.
+- Private Vault (Tools -> Private Vault): create a 4+ character PIN (use 2468), confirm it, unlock, import a document, lock again. Vault screenshots can be black because the app sets FLAG_SECURE; report that only if it makes the vault unusable, not as a bug.
+- Settings -> Appearance has Light / Dark / System. The app follows the phone when System is chosen.
+- Cloud accounts need real OAuth logins: out of scope, do not connect them.
+- The Scanner uses the emulator camera; the emulator scene is not a document. Try it once and report crashes, do not chase a perfect scan.
+- Every local flow works offline. A spinner that never ends with no network is a bug.
+
+## What to check
+1. First launch: Home renders real values (storage numbers, empty states) with no crash and no placeholder text.
+2. The persona's goal (`goal` in personas.json), using the sample documents.
+3. Layout on THIS device: cut text, buttons hidden by the keyboard or under the floating tab bar, notch or home bar overlap, 200% fonts, dark mode contrast, touch targets under 48 dp.
+4. Empty and error states: empty Files, empty Trash, empty Favorites, a wrong vault PIN, cancelling the document picker.
+5. The redesign under test: cream background, white cards, black hero cards, mint primary buttons, pastel chips, floating pill tab bar with a raised Home circle. Report anything that looks broken: dark text on a black card, mint text on white, chips overlapping the bar, text clipped inside a chip or a button, a card taller than the screen.
+6. Accessibility: when `screen.py` ends with an `accessibility check` line (controls with no
    name, touch targets under 48 dp / 44 pt), look at those controls on the screenshot. Report
    each kind once, with the screens where you saw it: minor, unless it stops a task.
 
